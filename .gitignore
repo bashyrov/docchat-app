@@ -6,6 +6,8 @@
 # Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
 project plan.md
 .DS_Store
+alembic.ini
+alembic
 # User-specific stuff
 .idea/**/workspace.xml
 .idea/**/tasks.xml
@@ -151,6 +153,7 @@ cover/
 # Django stuff:
 *.log
 local_settings.py
+*.db
 db.sqlite3
 db.sqlite3-journal
 
