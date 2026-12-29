@@ -13,4 +13,4 @@ class User(Base):
     hashed_password: Mapped[str]
     created_at: Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    documents: Mapped[list["Document"]] = relationship(back_populates="users")
+    documents: Mapped[list["Document"]] = relationship(back_populates="user")
