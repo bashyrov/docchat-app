@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+from app.api.v1 import auth_router
 
+app = FastAPI()
+app.include_router(router=auth_router)
 
 @app.get("/")
 async def root():
