@@ -25,5 +25,5 @@ async def register(form_data: UserRegisterSchema, auth_service: AuthServiceDep):
     response_model=TokenPairSchemaResponse,
     dependencies=[Depends(rate_limiter("login", settings.AUTH_RATE_LIMIT_PM, 60))]
 )
-async def logib(form_data: LoginFormDep, auth_service: AuthServiceDep):
+async def login(form_data: LoginFormDep, auth_service: AuthServiceDep):
     return await auth_service.login(data=form_data)
