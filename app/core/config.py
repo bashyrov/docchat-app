@@ -7,10 +7,17 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str
     SECRET_KEY: str
     PASSWORD_RESET_TOKEN_LIFE_MIN: int = 5
+
     ACCESS_TOKEN_LIFE_MIN: int = 15
     REFRESH_TOKEN_LIFE_MIN: int = 3600
+
     REDIS_URL: str
     AUTH_RATE_LIMIT_PM: int = 5
+
+    SECRET_ACCESS_KEY_R2 = str
+    BUCKET_R2 = str
+    ACCESS_KEY_ID_R2 = str
+    ENDPOINT_R2 = str
 
     model_config = SettingsConfigDict(env_file=".env")
 
