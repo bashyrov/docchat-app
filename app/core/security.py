@@ -16,7 +16,7 @@ def validate_password(password: str, hashed_password: str = DUMMY_PASSWORD) -> b
     return password_hash.verify(password=password, hash=hashed_password)
 
 def generate_uuid_token():
-    return uuid.uuid4()
+    return str(uuid.uuid4())
 
 def count_token_expiration():
     return datetime.datetime.now(
