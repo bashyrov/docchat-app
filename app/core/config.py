@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     PASSWORD_RESET_TOKEN_LIFE_MIN: int = 5
     ACCESS_TOKEN_LIFE_MIN: int = 15
     REFRESH_TOKEN_LIFE_MIN: int = 3600
+    REDIS_URL: str
 
     model_config = SettingsConfigDict(env_file=".env")
 
