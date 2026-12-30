@@ -1,6 +1,6 @@
 from app.core.exceptions import InvalidCredentialsException
 from app.core.jwt_manager import JWTManager, default_jwt
-from app.core.security import password_hash
+from app.core.security import validate_password
 from app.repositories.token_repository import RefreshTokenRepository
 from app.repositories.user_repository import UserRepository
 
@@ -18,12 +18,17 @@ class AuthService:
 
 
     async def login(self, data) -> dict[str,str]:
-        user_obj= await self.user_repository.get_by_email(
+        user_obj = await self.user_repository.get_by_email(
             user_email=data.username
         )
 
         if not user_obj:
-            password_hash.verify(password=data.password)
+            validate_password(password=data.password)
+            raise InvalidCredentialsException
+
+        valid_creds = validate_password(password=data.password, hashed_password=user_obj.hashed_password)
+
+        if not valid_creds:
             raise InvalidCredentialsException
 
         token_pair = self.jwt_manager.create_token_pair(user_id=user_obj.id)
