@@ -22,3 +22,5 @@ class R2Service:
 
     async def delete(self, key: str) -> None:
         return await self.r2_manager.delete(key=key)
+
+default_r2_service = R2Service()
