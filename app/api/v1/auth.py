@@ -10,13 +10,20 @@ auth_router = APIRouter(
     tags=["Auth"]
 )
 
-AuthRateLimit = Depends(rate_limiter("login", settings.AUTH_RATE_LIMIT_PM, 60))
-
-@auth_router.post("/register", response_model=UserReadResponse, status_code=201, dependencies=[AuthRateLimit])
+@auth_router.post(
+    "/register",
+    response_model=UserReadResponse,
+    status_code=201,
+    dependencies=[Depends(rate_limiter("register", settings.AUTH_RATE_LIMIT_PM, 60))]
+)
 async def register(form_data: UserRegisterSchema, auth_service: AuthServiceDep):
     return await auth_service.register(data=form_data)
 
 
-@auth_router.post("/login", response_model=TokenPairSchemaResponse, dependencies=[AuthRateLimit])
-async def register(form_data: LoginFormDep, auth_service: AuthServiceDep):
+@auth_router.post(
+    "/login",
+    response_model=TokenPairSchemaResponse,
+    dependencies=[Depends(rate_limiter("login", settings.AUTH_RATE_LIMIT_PM, 60))]
+)
+async def logib(form_data: LoginFormDep, auth_service: AuthServiceDep):
     return await auth_service.login(data=form_data)
