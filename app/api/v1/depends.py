@@ -42,11 +42,11 @@ async def get_current_user(
     token: Annotated[str, Depends(oauth2_bearer)],
 ) -> User:
     user_data = jwt_manager.default_jwt.decode_token(token=token, expected_type=jwt_manager.JWTTokenTypeEnum.ACCESS)
-    user_obj = await user_repository.get_by_id(user_id=user_data["user_id"])
+    user_obj = await user_repository.get_by_id(user_id=int(user_data["user_id"]))
 
     if not user_obj:
         raise InvalidTokenException
 
     return user_obj
 
-CurrentUserDep = Annotated[OAuth2PasswordBearer, Depends(get_current_user)]
+CurrentUserDep = Annotated[User, Depends(get_current_user)]
