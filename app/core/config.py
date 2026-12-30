@@ -14,10 +14,10 @@ class Settings(BaseSettings):
     REDIS_URL: str
     AUTH_RATE_LIMIT_PM: int = 5
 
-    SECRET_ACCESS_KEY_R2 = str
-    BUCKET_R2 = str
-    ACCESS_KEY_ID_R2 = str
-    ENDPOINT_R2 = str
+    SECRET_ACCESS_KEY_R2: str
+    BUCKET_R2: str
+    ACCESS_KEY_ID_R2: str
+    ENDPOINT_R2: str
 
     model_config = SettingsConfigDict(env_file=".env")
 
