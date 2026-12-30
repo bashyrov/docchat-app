@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import EmailExistException
+from app.core.exceptions import EmailExistException, DomainException
 from app.models import User
 
 
@@ -26,6 +26,9 @@ class UserRepository:
         except IntegrityError:
             await self.session.rollback()
             raise EmailExistException
+        except Exception:
+            raise DomainException
+
         await self.session.refresh(new_user)
 
         return new_user
