@@ -38,4 +38,4 @@ class RefreshTokenSchema(BaseModel):
 
 
 class TokenPairSchemaResponse(AccessTokenSchema, RefreshTokenSchema):
-    type: str = "bearer"
+    token_type: str = "bearer"
