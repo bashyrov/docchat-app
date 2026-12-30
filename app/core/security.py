@@ -1,9 +1,12 @@
 import datetime
 import uuid
 
+from fastapi import HTTPException
 from pwdlib import PasswordHash
+from starlette.requests import Request
 
 from app.core.config import settings
+from app.core.redis import redis
 
 password_hash = PasswordHash.recommended()
 
@@ -23,3 +26,18 @@ def count_token_expiration():
         datetime.timezone.utc) + datetime.timedelta(
         minutes=settings.PASSWORD_RESET_TOKEN_LIFE_MIN
     )
+
+def rate_limiter(name: str, limit: int, window: int):
+    async def check(request: Request):
+        key = f"rl:{name}:{request.client.host}"
+        async with redis.pipeline(transaction=True) as pipe:
+            pipe.set(key, 0, ex=window, nx=True)
+            pipe.incr(key)
+            _, count = await pipe.execute()
+        if count > limit:
+            raise HTTPException(
+                status_code=429,
+                detail="Too many requests",
+                headers={"Retry-After": str(window)}
+            )
+    return check

@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_LIFE_MIN: int = 15
     REFRESH_TOKEN_LIFE_MIN: int = 3600
     REDIS_URL: str
+    AUTH_RATE_LIMIT_PM: int = 5
 
     model_config = SettingsConfigDict(env_file=".env")
 
