@@ -26,3 +26,14 @@ class PasswordValidateSchema(BaseModel):
 
 class UserRegisterSchema(PasswordValidateSchema):
     email: str
+
+class AccessTokenSchema(BaseModel):
+    access_token: str
+
+
+class RefreshTokenSchema(BaseModel):
+    refresh_token: str
+
+
+class TokenPairSchemaResponse(AccessTokenSchema, RefreshTokenSchema):
+    type: str = "bearer"
