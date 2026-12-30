@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from starlette.responses import JSONResponse
 
-from app.api.v1 import auth_router, users_router
+from app.api.v1 import auth_router, users_router, documents_router
 from app.core.redis import redis
 from app.core.exceptions import DomainException
 
@@ -16,6 +16,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.include_router(router=auth_router)
 app.include_router(router=users_router)
+app.include_router(router=documents_router)
 
 @app.exception_handler(DomainException)
 async def exception_handler(request, exc):

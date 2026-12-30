@@ -7,9 +7,11 @@ from app.core import jwt_manager
 from app.core.exceptions import InvalidTokenException
 from app.database.db import AsyncSessionDep
 from app.models import User
+from app.repositories.document_repository import DocumentRepository
 from app.repositories.token_repository import RefreshTokenRepository
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
+from app.services.document_service import DocumentService
 from app.services.user_service import UserService
 
 
@@ -50,3 +52,13 @@ async def get_current_user(
     return user_obj
 
 CurrentUserDep = Annotated[User, Depends(get_current_user)]
+
+def get_document_repository(session: AsyncSessionDep) -> DocumentRepository:
+    return DocumentRepository(session=session)
+
+DocumentRepositoryDep = Annotated[DocumentRepository, Depends(get_document_repository)]
+
+def get_document_service(document_repository: DocumentRepositoryDep) -> DocumentService:
+    return DocumentService(document_repository=document_repository)
+
+DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
