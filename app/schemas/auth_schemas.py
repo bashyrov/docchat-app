@@ -8,7 +8,9 @@ class PasswordValidateSchema(BaseModel):
     @classmethod
     def password_validate(cls, value) -> str:
         if len(value) < 8:
-            raise
+            raise ValueError(
+                "Password must contains at least 8 symbols"
+            )
         if not any(v.isdigit() for v in value):
             raise ValueError(
                 "Password must contains at least 1 digit"
