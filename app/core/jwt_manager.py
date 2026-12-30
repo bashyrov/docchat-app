@@ -37,7 +37,7 @@ class JWTManager:
     def create_refresh_token(self, user_id: int) -> dict:
         created_at = datetime.datetime.now(datetime.timezone.utc)
         expires_at = created_at + datetime.timedelta(
-            minutes=settings.ACCESS_TOKEN_LIFE_MIN
+            minutes=settings.REFRESH_TOKEN_LIFE_MIN
         )
         jti = str(uuid.uuid4())
 
