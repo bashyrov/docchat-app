@@ -1,5 +1,4 @@
 from fastapi import UploadFile
-
 from app.core.exceptions import FileUploadException
 
 
