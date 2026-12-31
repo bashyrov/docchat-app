@@ -12,7 +12,7 @@ def validate_pdf(file: UploadFile):
         [
             file.content_type == "application/pdf",
             file.filename.endswith(".pdf"),
-            int(file.size) if file.size else 0 < bytes_in_mb*accepted_size_mb
+            0 < (file.size or 0) < bytes_in_mb*accepted_size_mb
         ]
     ):
         raise FileUploadException
