@@ -13,6 +13,7 @@ class Settings(BaseSettings):
 
     REDIS_URL: str
     AUTH_RATE_LIMIT_PM: int = 5
+    UPLOAD_RATE_LIMIT_PH: int = 20
 
     SECRET_ACCESS_KEY_R2: str
     BUCKET_R2: str

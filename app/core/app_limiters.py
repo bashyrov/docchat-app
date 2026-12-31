@@ -1,5 +1,6 @@
 from fastapi import HTTPException
 from starlette.requests import Request
+from app.api.v1.depends import CurrentUserDep
 from app.core.redis import redis
 
 
@@ -18,4 +19,10 @@ async def check(key: str, window: int, limit: int):
 def rate_limiter(name: str, limit: int = 10, window: int = 60):
     async def dependency(request: Request):
         await check(key=f"rl:{name}:{request.client.host}", window=window, limit=limit)
+    return dependency
+
+
+def upload_limiter(name: str, limit: int = 20, window: int = 3600):
+    async def dependency(current_user: CurrentUserDep):
+        await check(key=f"rl:{name}:{current_user.id}", window=window, limit=limit)
     return dependency
