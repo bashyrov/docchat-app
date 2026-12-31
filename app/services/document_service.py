@@ -1,5 +1,5 @@
 from fastapi import UploadFile
-from app.core.exceptions import FilenameException, DocumentNotException
+from app.core.exceptions import FilenameException, DocumentNotFoundException
 from app.models import Document
 from app.repositories.document_repository import DocumentRepository
 from app.services.r2_service import R2Service, default_r2_service
@@ -40,6 +40,6 @@ class DocumentService:
         document = await self.document_repository.get_by_id(document_id=document_id, user_id=user_id)
 
         if not document:
-            raise DocumentNotException
+            raise DocumentNotFoundException
 
         return document

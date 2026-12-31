@@ -41,7 +41,7 @@ class FileUploadException(DomainException):
     def __init__(self, status_code: int = 422, message: str = "Only PDF files up to 10 MB are accepted."):
         super().__init__(message, status_code)
 
-class DocumentNotException(DomainException):
+class DocumentNotFoundException(DomainException):
     def __init__(self, status_code: int = 404, message: str = "Document not found."):
         super().__init__(message, status_code)
 
