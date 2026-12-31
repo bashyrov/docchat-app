@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, UploadFile
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 
 from app.core import jwt_manager
@@ -13,6 +13,7 @@ from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 from app.services.document_service import DocumentService
 from app.services.user_service import UserService
+from app.utils.file_utils import validate_pdf
 
 
 def get_user_repository(session: AsyncSessionDep) -> UserRepository:
@@ -62,3 +63,6 @@ def get_document_service(document_repository: DocumentRepositoryDep) -> Document
     return DocumentService(document_repository=document_repository)
 
 DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
+
+UploadFilePdfDep = Annotated[UploadFile, Depends(validate_pdf)]
+
