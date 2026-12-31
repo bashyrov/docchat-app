@@ -15,7 +15,7 @@ documents_router = APIRouter(
 )
 
 @documents_router.post(
-    "/upload",
+    "/",
     response_model=DocumentReadResponse,
     dependencies=[
         Depends(upload_limiter(name="upload", limit=settings.UPLOAD_RATE_LIMIT_PH, window=3600))
