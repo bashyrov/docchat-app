@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Depends, UploadFile
+from fastapi import Depends, UploadFile, Query
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 
 from app.core import jwt_manager
@@ -66,3 +66,14 @@ DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
 
 UploadFilePdfDep = Annotated[UploadFile, Depends(validate_pdf)]
 
+
+def get_pagination(
+    per_page: int = Query(ge=10, default=10, le=100),
+    page_num: int = Query(ge=1, default=1)
+):
+    return {
+        "per_page": per_page,
+        "page_num": page_num
+    }
+
+PaginationDep = Annotated[dict[str,int], Depends(get_pagination)]
