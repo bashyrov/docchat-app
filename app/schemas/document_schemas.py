@@ -14,6 +14,6 @@ class DocumentReadResponse(BaseModel):
 
 class DocumentListResponse(BaseModel):
     documents: list[DocumentReadResponse]
-    next_page: str | None
-    prev_page: str | None
+    next_page: int | None
+    prev_page: int | None
     total: int
