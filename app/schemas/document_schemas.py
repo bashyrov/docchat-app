@@ -10,3 +10,10 @@ class DocumentReadResponse(BaseModel):
     filename: str
     status: DocumentStatusEnum
     created_at: datetime.datetime
+
+
+class DocumentListResponse(BaseModel):
+    documents: list[DocumentReadResponse]
+    next_page: str | None
+    prev_page: str | None
+    total: int

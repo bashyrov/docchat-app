@@ -1,5 +1,4 @@
 from fastapi import UploadFile
-
 from app.core.exceptions import FilenameException
 from app.models import Document
 from app.repositories.document_repository import DocumentRepository
@@ -26,3 +25,13 @@ class DocumentService:
 
         return new_file
 
+    async def get_all(self, user_id: int, per_page: int, page_num: int) -> dict:
+
+        total, documents = await self.document_repository.get_all(user_id=user_id, per_page=per_page, page_num=page_num)
+
+        return {
+            "total": total,
+            "documents": documents,
+            "next_page": page_num + 1 if (page_num * per_page) < total else None,
+            "prev_page": page_num - 1 if page_num > 1 else None
+        }
