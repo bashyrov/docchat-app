@@ -1,5 +1,5 @@
 from fastapi import UploadFile
-from app.core.exceptions import FilenameException
+from app.core.exceptions import FilenameException, DocumentNotException
 from app.models import Document
 from app.repositories.document_repository import DocumentRepository
 from app.services.r2_service import R2Service, default_r2_service
@@ -35,3 +35,11 @@ class DocumentService:
             "next_page": page_num + 1 if (page_num * per_page) < total else None,
             "prev_page": page_num - 1 if page_num > 1 else None
         }
+
+    async def get_by_id(self, document_id: int, user_id: int) -> Document:
+        document = await self.document_repository.get_by_id(document_id=document_id, user_id=user_id)
+
+        if not document:
+            raise DocumentNotException
+
+        return document

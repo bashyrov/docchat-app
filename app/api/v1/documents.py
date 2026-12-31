@@ -32,3 +32,7 @@ async def get_my_documents(current_user: CurrentUserDep, document_service: Docum
         per_page=pagination["per_page"],
         page_num=pagination["page_num"]
     )
+
+@documents_router.get("/{document_id}",response_model=DocumentReadResponse)
+async def get_specific_document(document_id: int, current_user: CurrentUserDep, document_service: DocumentServiceDep):
+    return await document_service.get_by_id(document_id=document_id, user_id=current_user.id)

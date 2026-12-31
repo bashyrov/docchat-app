@@ -49,3 +49,9 @@ class DocumentRepository:
         documents = await self.session.scalars(stmt)
 
         return total, documents.all()
+
+
+    async def get_by_id(self, document_id: int, user_id: int) -> Document | None:
+        return await self.session.scalar(
+            select(Document).filter(Document.user_id == user_id, Document.id == document_id)
+        )
