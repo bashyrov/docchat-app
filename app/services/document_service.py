@@ -15,8 +15,8 @@ class DocumentService:
         if not data.filename:
             raise FilenameException
 
+        key = await self.r2_service.save(user_id=user_id, file=data.file)
         try:
-            key = await self.r2_service.save(user_id=user_id, file=data.file)
             new_file = await self.document_repository.create(user_id=user_id, key=key, filename=data.filename)
         except Exception as e:
             await self.r2_service.delete(key=key)
