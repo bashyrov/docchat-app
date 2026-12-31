@@ -9,19 +9,19 @@ class PasswordValidateSchema(BaseModel):
     def password_validate(cls, value) -> str:
         if len(value) < 8:
             raise ValueError(
-                "Password must contains at least 8 symbols"
+                "Password must contain at least 8 characters"
             )
         if not any(v.isdigit() for v in value):
             raise ValueError(
-                "Password must contains at least 1 digit"
+                "Password must contain at least 1 digit"
             )
         if not any(v.isupper() for v in value):
             raise ValueError(
-                "Password must contains at least 1 upper letter"
+                "Password must contain at least 1 uppercase letter"
             )
         if not any(v in "!@#$%^&*/" for v in value):
             raise ValueError(
-                "Password must contains at least 1 special character"
+                "Password must contain at least 1 special character"
             )
 
         return value

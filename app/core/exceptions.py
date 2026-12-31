@@ -1,12 +1,12 @@
 class DomainException(Exception):
-    def __init__(self, message: str = "Internal Error", status_code: int = 500):
+    def __init__(self, message: str = "Internal server error.", status_code: int = 500):
         self.status_code = status_code
         self.message = message
         super().__init__(message, status_code)
 
 
 class EmailExistException(DomainException):
-    def __init__(self, status_code: int = 409, message: str = "Email already exist."):
+    def __init__(self, status_code: int = 409, message: str = "Email already exists."):
         super().__init__(message, status_code)
 
 class InvalidCredentialsException(DomainException):
@@ -14,7 +14,7 @@ class InvalidCredentialsException(DomainException):
         super().__init__(message, status_code)
 
 class TokenExpiredException(DomainException):
-    def __init__(self, status_code: int = 401, message: str = "Token expired."):
+    def __init__(self, status_code: int = 401, message: str = "Token has expired."):
         super().__init__(message, status_code)
 
 class InvalidTokenException(DomainException):
@@ -22,18 +22,18 @@ class InvalidTokenException(DomainException):
         super().__init__(message, status_code)
 
 class StorageException(DomainException):
-    def __init__(self, status_code: int = 503, message: str = "S3 Storage exception."):
+    def __init__(self, status_code: int = 503, message: str = "File storage is unavailable."):
         super().__init__(message, status_code)
 
 class StoredFileNotFoundException(DomainException):
-    def __init__(self, status_code: int = 503, message: str = "S3 Storage file not found."):
+    def __init__(self, status_code: int = 404, message: str = "File not found."):
         super().__init__(message, status_code)
 
 class FileUploadException(DomainException):
-    def __init__(self, status_code: int = 503, message: str = "File upload exception."):
+    def __init__(self, status_code: int = 500, message: str = "Failed to save the document."):
         super().__init__(message, status_code)
 
 class FilenameException(DomainException):
-    def __init__(self, status_code: int = 422, message: str = "FilenameException exception."):
+    def __init__(self, status_code: int = 422, message: str = "File name is missing."):
         super().__init__(message, status_code)
 
