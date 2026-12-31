@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from app.api.v1.depends import AuthServiceDep, LoginFormDep
+from app.core.app_limiters import rate_limiter
 from app.core.config import settings
-from app.core.security import rate_limiter
 from app.schemas.auth_schemas import UserRegisterSchema, TokenPairSchemaResponse
 from app.schemas.user_schemas import UserReadResponse
 
