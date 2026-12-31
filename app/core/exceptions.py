@@ -29,11 +29,16 @@ class StoredFileNotFoundException(DomainException):
     def __init__(self, status_code: int = 404, message: str = "File not found."):
         super().__init__(message, status_code)
 
-class FileUploadException(DomainException):
+class FileSavingException(DomainException):
     def __init__(self, status_code: int = 500, message: str = "Failed to save the document."):
         super().__init__(message, status_code)
 
 class FilenameException(DomainException):
     def __init__(self, status_code: int = 422, message: str = "File name is missing."):
         super().__init__(message, status_code)
+
+class FileUploadException(DomainException):
+    def __init__(self, status_code: int = 422, message: str = "Only PDF files up to 10 MB are accepted."):
+        super().__init__(message, status_code)
+
 

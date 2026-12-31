@@ -1,7 +1,6 @@
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import FileUploadException
+from app.core.exceptions import FileSavingException
 from app.models import Document
 
 
@@ -20,7 +19,7 @@ class DocumentRepository:
             await self.session.commit()
         except Exception:
             await self.session.rollback()
-            raise FileUploadException
+            raise FileSavingException
 
         await self.session.refresh(new_file)
 
